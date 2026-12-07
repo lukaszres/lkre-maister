@@ -1,0 +1,57 @@
+{
+  // Maister component set for OpenCode.
+  //
+  // This is native OpenCode configuration. There is no plugin package: skills,
+  // agents and commands are Markdown files discovered under .opencode/, and the
+  // shared engine modules are plain Node ESM under .opencode/lib/.
+  "$schema": "https://opencode.ai/config.json",
+
+  // Set your default model here, or leave it out to use the client default.
+  // Agent definitions carry their own model, so a run does not depend on this.
+  // "model": "provider/model",
+
+  // Extra instruction files loaded alongside AGENTS.md.
+  "instructions": [".opencode/docs/opencode-runtime.md"],
+
+  // Baseline permissions for the main session. The destructive-command guard
+  // for dispatched agents is appended per agent (see .opencode/templates/agent.md);
+  // global rules apply to the main session and to every agent before its own.
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "*", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "allow" },
+    { "action": "websearch", "resource": "*", "effect": "allow" },
+    { "action": "question", "resource": "*", "effect": "allow" },
+    { "action": "skill", "resource": "lre-maister-*", "effect": "allow" },
+    { "action": "subagent", "resource": "lre-maister/*", "effect": "allow" }
+  ],
+
+  // Browser tooling. Playwright MCP is the base: portable, uniform tool names,
+  // reachable from subagents. The built-in OpenCode browser stays a convenience
+  // for the main session. `codemode: false` exposes the tools directly as
+  // playwright_browser_* instead of grouping them under Code Mode.
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp@latest"],
+        "environment": {
+          "PLAYWRIGHT_MCP_OUTPUT_DIR": ".maister/scratch/browser"
+        },
+        "codemode": false
+      }
+    }
+  },
+
+  "experimental": {
+    // Maister's longest chain is main -> implementation-plan-executor ->
+    // implementation-runner -> task-group-implementer, i.e. three levels of
+    // subagents. OpenCode defaults to 1, which would break nested delegation.
+    "subagent_depth": 3,
+    // standards-discover tracks its parallel scanners with todowrite/todoread.
+    "todo": true
+  }
+}

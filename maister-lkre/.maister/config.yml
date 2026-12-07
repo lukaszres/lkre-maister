@@ -1,0 +1,17 @@
+# Maister project configuration — OpenCode edition.
+# Full key reference: .opencode/templates/maister-config.yml
+# No `subagents:` block: models live in .opencode/agents/lre-maister/<name>.md.
+
+html_output: true
+mockup_format: html
+
+# project — filled by `lre-maister-init` from the project analysis. Left
+# commented until a field is settled; a guess rules checks out.
+# project:
+#   kind: web-app
+#   runtime: "node 20"
+#   deploy: container
+#   exposure: internal
+#   data: [postgres]
+#   scale: team
+#   ui: web

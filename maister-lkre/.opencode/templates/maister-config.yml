@@ -1,0 +1,55 @@
+# Maister project configuration — OpenCode edition.
+#
+# Copy this file to .maister/config.yml on a new project. `lre-maister-init` writes
+# the same keys itself; this template documents every key the engine reads. There
+# is no `subagents:` block in this edition: each agent carries its own model in
+# .opencode/agents/lre-maister/<name>.md.
+
+# html_output — generate the operator dashboard (dashboard.html + dashboard-data.js,
+# opened in the default browser) and HTML companions of long artifacts. Set to
+# false for markdown-only runs. Markdown artifacts, their TL;DR blocks and
+# orchestrator-state.yml are produced regardless. Default: true.
+html_output: true
+
+# mockup_format — how UI mockups are rendered when a workflow or
+# /lre-maister/mockup-studio generates them.
+#   html  (default): HTML pages and a version gallery, written to open.
+#   ascii          : terminal ASCII mockups, no Node or browser needed.
+# A written scope is requested per turn with `format: scope`, never set here.
+mockup_format: html
+
+# orchestrator — how a run asks its gates. Only `terminal` exists in this
+# edition: gates are asked in-session with the `question` tool.
+# orchestrator:
+#   driver:
+#     kind: terminal
+
+# project — what the project is, so reviewers check what applies to it. Leave a
+# field out when the analysis does not settle it; a guess rules checks out.
+# Accepted values:
+#   kind:     web-app | service | daemon | cli | library | plugin | desktop |
+#             mobile | data-pipeline | infra
+#   runtime:  free text, e.g. "node 20"
+#   deploy:   none | local | container | kubernetes | serverless |
+#             package-registry | app-store
+#   exposure: local | internal | public
+#   data:     a list of stores, e.g. [postgres, files]; [] for none
+#   scale:    single-user | team | multi-tenant
+#   ui:       none | web | tui | native
+# project:
+#   kind: web-app
+#   runtime: "node 20"
+#   deploy: container
+#   exposure: internal
+#   data: [postgres]
+#   scale: team
+#   ui: web
+
+# workflows — per-workflow overrides. Accepted keys only:
+#   html_companions: step id -> list of that step's artifact keys to render as HTML
+#   explainers:      step id -> list of artifact keys that get an explainer page
+#   auto_continue:   a gate id the project wants continued without asking; it
+#                    never grants a permission, so the gate is still asked
+# workflows:
+#   development:
+#     auto_continue: []
